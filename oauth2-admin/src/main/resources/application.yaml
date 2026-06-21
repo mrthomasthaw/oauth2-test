@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: oauth2_admin
+  security:
+    oauth2:
+      client:
+        registration:
+          oauth2-web-based-client:
+            client-id: oauth2-web-based-client
+            client-secret: IAmUzwGBBJWSZ7hBYmn6HOQx388Ey2ko
+            scope:
+              - openid
+              - profile
+              - roles
+            authorization-grant-type: authorization_code
+            redirect-uri: ${app.server.address}/login/oauth2/code/oauth2-web-based-client
+
+        provider:
+          oauth2-web-based-client:
+            issuer-uri: ${keycloak.server.address}/realms/demo-realm                 # internal, for discovery + validation
+#            authorization-uri: ${keycloak.external.server.address}/realms/demo-realm/protocol/openid-connect/auth
+#            # NO issuer-uri – discovery is disabled
+#            authorization-uri: ${keycloak.external.server.address}/realms/demo-realm/protocol/openid-connect/auth
+#            token-uri: ${keycloak.server.address}/realms/demo-realm/protocol/openid-connect/token
+#            jwk-set-uri: ${keycloak.server.address}/realms/demo-realm/protocol/openid-connect/certs
+#            user-info-uri: ${keycloak.server.address}/realms/demo-realm/protocol/openid-connect/userinfo
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:oauth2_user_db}
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+#management:
+#  endpoints:
+#    env:
+#      show-values: ALWAYS   # NEVER, ALWAYS, WHEN_AUTHORIZED
+#    web:
+#      exposure:
+#        include: env, health, info   # 'env' is the important one here
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.oauth2: TRACE
+    org.springframework.web: DEBUG
+
+keycloak:
+  external:
+    server:
+      address : http://localhost:9080
+  server:
+    address: http://localhost:9080
+  realm: demo-realm
+  client-id: oauth2-rest-client
+  role-client-uid: 1ae1c086-965d-44e7-87a5-e6f7b46a1653
+  role-client-name: oauth2-rest-client
+
+rest-api:
+  server:
+    address: http://localhost:8081
+
+
+app:
+  server:
+    address: http://localhost:8080
+
