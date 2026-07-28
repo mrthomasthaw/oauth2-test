@@ -39,55 +39,19 @@ public class EmployeeController {
     //@PreAuthorize("hasRole('ROLE_admin')")
     @PostMapping("/create-employee")
     public ApiResponse<Long> createEmployee(@RequestBody EmployeeDto employeeDto) {
-        try{
-            return ApiResponse.success(employeeService.save(employeeDto));
-        }
-        catch (EntityExistsException e) {
-            e.printStackTrace();
-            throw e;
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
+        return ApiResponse.success(employeeService.save(employeeDto));
     }
 
     @PostMapping("/update-employee/{id}")
     public ApiResponse<Void> updateEmployee(@RequestBody EmployeeDto employeeDto, @PathVariable("id") String keycloakId) throws Exception {
-        try{
-            employeeDto.setKeycloakId(keycloakId);
-            employeeService.update(employeeDto);
-            return ApiResponse.success(null);
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
+        employeeDto.setKeycloakId(keycloakId);
+        employeeService.update(employeeDto);
+        return ApiResponse.success(null);
     }
 
     @GetMapping("/get-employee")
     public ApiResponse<List<EmployeeDto>> getEmployee(Authentication authentication) {
-
-        try{
-//            ResponseEntity<EmployeeDto[]> response = restTemplate.exchange(CommonUtils.getUserUri(), HttpMethod.GET,
-//                    CommonUtils.getHttpEntity(authentication), EmployeeDto[].class
-//            );
-
-//            if(response.getBody() == null)
-//                return ApiResponse.success(Collections.emptyList());
-
-
-            return ApiResponse.success(employeeService.findAll());
-        }
-        catch (HttpClientErrorException e) {
-            e.printStackTrace();
-            throw new ExternalApiCallException(HttpStatus.INTERNAL_SERVER_ERROR, "Error calling external api");
-            //throw new HttpClientErrorException(e.getStatusCode(), "Getting error when calling external rest api");
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
+        return ApiResponse.success(employeeService.findAll());
     }
 
     @GetMapping("/find-employee-location")
